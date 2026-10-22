@@ -1,0 +1,32 @@
+# config
+.vscode/*
+
+# data
+*.png
+*.dat
+*.pdf
+*.zip
+*.msh
+*.vtk
+
+# latex
+*.out
+*.log
+*.aux
+*.synctex.gz
+*.eps
+*.dvi
+*.bbl
+*.blg
+
+# python
+__pycache__/
+
+# gplt
+*.gplt3
+
+# swig
+*backend.py
+*.o
+*.so
+*.cxx
