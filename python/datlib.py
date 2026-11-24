@@ -200,6 +200,7 @@ def np2dat(filename, data: dict, start="#:"):
         if len(shape) == 1:
             for row in zip(*arrays):
                 file.write(" ".join(map(str, row)) + "\n")
+            return
 
         if len(shape) == 2:
             for j in range(shape[0]):
@@ -208,5 +209,6 @@ def np2dat(filename, data: dict, start="#:"):
 
                 for row in zip(*(array[j] for array in arrays)):
                     file.write(" ".join(map(str, row)) + "\n")
+            return
 
         raise ValueError(f"Dimensions greater than 2 are not allowed: ndim={len(shape)}")

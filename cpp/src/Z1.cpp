@@ -4,7 +4,7 @@
 /* The maximum absolute error of each approximation is 1e-4. */
 namespace mu_approx {
 // clang-format off
-const auto mu1_chebyshev_series = ChebyshevSeries<17>({ 
+const auto mu1_chebyshev_series = ChebyshevSeries<float, 17>({ 
 0.18703921616794988,
 0.0,
 -0.1653586153090057,
@@ -24,7 +24,7 @@ const auto mu1_chebyshev_series = ChebyshevSeries<17>({
 -4.765261115375937e-06,
 });
 
-const auto mu2_chebyshev_series = ChebyshevSeries<17>({ 
+const auto mu2_chebyshev_series = ChebyshevSeries<float, 17>({ 
 0.7763049682575547,
 0.0,
 0.2029188639391858,
@@ -43,7 +43,7 @@ const auto mu2_chebyshev_series = ChebyshevSeries<17>({
 0.0,
 -1.7783436181790108e-05,
 });
-const auto mu3_chebyshev_series = ChebyshevSeries<33>({
+const auto mu3_chebyshev_series = ChebyshevSeries<float, 33>({
 0.537540661352909,
 0.0,
 0.36186934638638646,
@@ -65,6 +65,6 @@ const auto mu3_chebyshev_series = ChebyshevSeries<33>({
 // clang-format on
 }  // namespace mu_approx
 
-double mu1(double m) { return mu_approx::mu1_chebyshev_series.eval({ m }); }
-double mu2(double m) { return mu_approx::mu2_chebyshev_series.eval({ m }); }
-double mu3(double m) { return mu_approx::mu3_chebyshev_series.eval({ m }); }
+float mu1(float m) { return mu_approx::mu1_chebyshev_series.eval({ m }); }
+float mu2(float m) { return mu_approx::mu2_chebyshev_series.eval({ m }); }
+float mu3(float m) { return mu_approx::mu3_chebyshev_series.eval({ m }); }

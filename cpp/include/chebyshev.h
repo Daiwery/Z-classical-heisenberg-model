@@ -7,10 +7,10 @@
  * D-dimensional Chebyshev polynomial series:
  * sum_{ij...k} c_{ij...k} T_i(x) T_j(y) ... T_k(z).
  */
-template <std::size_t... dims>
-class ChebyshevSeries final : public Tensor<double, dims...> {
+template <typename T, std::size_t... dims>
+class ChebyshevSeries final : public Tensor<T, dims...> {
 public:
-    typedef Tensor<double, dims...> Base;
+    typedef Tensor<T, dims...> Base;
 
     constexpr static std::size_t rank = Base::rank;
     constexpr static std::size_t size = Base::size;
@@ -20,11 +20,11 @@ public:
 
 public:
     constexpr ChebyshevSeries() = default;
-    constexpr explicit ChebyshevSeries(const std::array<double, size> &data) : Base(data) {}
+    constexpr explicit ChebyshevSeries(const std::array<T, size> &data) : Base(data) {}
 
 public:
     /* Evaluates the series at point x using the Clenshaw algorithm. */
-    double eval(const std::array<double, rank> &x) const {
+    T eval(const std::array<T, rank> &x) const {
         return eval_impl<rank>(x, 0);
     }
 
@@ -43,7 +43,7 @@ private:
      *   = sum_i eval_impl<1>({y}, strides[0] * i) T_i(x).
      */
     template <std::size_t dim>
-    double eval_impl(const std::array<double, rank> &x, std::size_t offset) const {
+    T eval_impl(const std::array<T, rank> &x, std::size_t offset) const {
         if constexpr (dim == 0) {
             return this->m_data[offset];
         } else {
@@ -52,12 +52,12 @@ private:
             if constexpr (extents[axis] == 1) {
                 return eval_impl<dim - 1>(x, offset);
             } else {
-                double b1 = 0.0;
-                double b2 = 0.0;
+                T b1 = 0.0;
+                T b2 = 0.0;
 
                 for (std::size_t k = extents[axis] - 1; k > 0; --k) {
-                    const double c  = eval_impl<dim - 1>(x, offset + k * strides[axis]);
-                    const double b0 = 2.0 * x[axis] * b1 - b2 + c;
+                    const T c  = eval_impl<dim - 1>(x, offset + k * strides[axis]);
+                    const T b0 = 2.0 * x[axis] * b1 - b2 + c;
 
                     b2 = b1;
                     b1 = b0;
